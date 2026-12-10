@@ -43,25 +43,25 @@ export default function GameCard({ game, teamSide, override, onToggle }) {
       <div className="flex gap-1 flex-shrink-0">
         <button
           onClick={() => onToggle(game.id, teamSide)}
-          className={teamWins ? `${btnBase} bg-sky-500 text-white` : btnOff}
+          className={teamWins ? `${btnBase} bg-green-500 text-slate-900` : btnOff}
         >
           W
         </button>
         <button
           onClick={() => onToggle(game.id, `${teamSide}OT`)}
-          className={teamOTW ? `${btnBase} bg-sky-400/70 text-white` : btnOff}
+          className={teamOTW ? `${btnBase} bg-green-500/70 text-slate-900` : btnOff}
         >
           OTW
         </button>
         <button
           onClick={() => onToggle(game.id, `${opponentSide}OT`)}
-          className={teamOTL ? `${btnBase} bg-amber-500/80 text-white` : btnOff}
+          className={teamOTL ? `${btnBase} bg-amber-500/80 text-slate-900` : btnOff}
         >
           OTL
         </button>
         <button
           onClick={() => onToggle(game.id, opponentSide)}
-          className={teamLoses ? `${btnBase} bg-red-500/80 text-white` : btnOff}
+          className={teamLoses ? `${btnBase} bg-red-500/80 text-slate-900` : btnOff}
         >
           L
         </button>

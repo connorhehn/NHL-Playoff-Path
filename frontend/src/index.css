@@ -1,12 +1,148 @@
 @import "tailwindcss";
 
+/*
+ * Whistler theme — cream / ink / burnt orange.
+ *
+ * Components use Tailwind's stock color names; we remap those variables per
+ * theme instead of renaming every class. Read them as roles:
+ *   slate-900  page background        slate-100 / white  primary text
+ *   slate-800  card surface           slate-200–300      strong text
+ *   slate-700  borders, tracks        slate-400          secondary text
+ *   slate-500/600  muted text         sky-*              brand accent (orange)
+ *   green / amber / red               win / bubble / loss status
+ *   text-slate-900 on a solid color = text that contrasts with that color
+ *
+ * Theme choice: system preference by default; an explicit choice is stored
+ * in localStorage and applied as <html data-theme="light|dark">.
+ */
+
+:root {
+  color-scheme: light;
+
+  --color-slate-900: #F3EEE3;
+  --color-slate-800: #EAE3D4;
+  --color-slate-700: #DCD3C1;
+  --color-slate-600: #8A8070;
+  --color-slate-500: #6F675B;
+  --color-slate-400: #4F4941;
+  --color-slate-300: #38332D;
+  --color-slate-200: #1F1C19;
+  --color-slate-100: #111111;
+  --color-white: #111111;
+
+  --color-sky-300: #B8441A;
+  --color-sky-400: #D9541E;
+  --color-sky-500: #D9541E;
+  --color-sky-900: #F4D8C8;
+
+  --color-green-300: #24692F;
+  --color-green-400: #2E7D3A;
+  --color-green-500: #2E7D3A;
+  --color-green-900: #D6E8D3;
+
+  --color-amber-300: #8A5A00;
+  --color-amber-500: #B98200;
+
+  --color-red-300: #A3291C;
+  --color-red-400: #B8321F;
+  --color-red-500: #B8321F;
+  --color-red-900: #F2D3CC;
+
+  --color-yellow-400: #8A6A00;
+  --color-yellow-900: #F1E4B8;
+
+  --color-purple-500: #4B5A8A;
+  --color-purple-900: #DADFEE;
+}
+
+/* Dark: warm ink surfaces, cream text, same orange accent. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-slate-900: #15120E;
+    --color-slate-800: #1F1B16;
+    --color-slate-700: #332C24;
+    --color-slate-600: #7A7062;
+    --color-slate-500: #948A7B;
+    --color-slate-400: #B3A99A;
+    --color-slate-300: #D3CABB;
+    --color-slate-200: #E6DFD2;
+    --color-slate-100: #F3EEE3;
+    --color-white: #F3EEE3;
+
+    --color-sky-300: #F29A72;
+    --color-sky-400: #EC7444;
+    --color-sky-500: #D9541E;
+    --color-sky-900: #3D1C0D;
+
+    --color-green-300: #8FD39A;
+    --color-green-400: #6CC07A;
+    --color-green-500: #4CAF5E;
+    --color-green-900: #16301B;
+
+    --color-amber-300: #F2C46B;
+    --color-amber-500: #E0A030;
+
+    --color-red-300: #F29B8C;
+    --color-red-400: #E8705E;
+    --color-red-500: #D9493A;
+    --color-red-900: #3A1712;
+
+    --color-yellow-400: #E8C547;
+    --color-yellow-900: #3A3010;
+
+    --color-purple-500: #8C9BD0;
+    --color-purple-900: #1E2236;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-slate-900: #15120E;
+  --color-slate-800: #1F1B16;
+  --color-slate-700: #332C24;
+  --color-slate-600: #7A7062;
+  --color-slate-500: #948A7B;
+  --color-slate-400: #B3A99A;
+  --color-slate-300: #D3CABB;
+  --color-slate-200: #E6DFD2;
+  --color-slate-100: #F3EEE3;
+  --color-white: #F3EEE3;
+
+  --color-sky-300: #F29A72;
+  --color-sky-400: #EC7444;
+  --color-sky-500: #D9541E;
+  --color-sky-900: #3D1C0D;
+
+  --color-green-300: #8FD39A;
+  --color-green-400: #6CC07A;
+  --color-green-500: #4CAF5E;
+  --color-green-900: #16301B;
+
+  --color-amber-300: #F2C46B;
+  --color-amber-500: #E0A030;
+
+  --color-red-300: #F29B8C;
+  --color-red-400: #E8705E;
+  --color-red-500: #D9493A;
+  --color-red-900: #3A1712;
+
+  --color-yellow-400: #E8C547;
+  --color-yellow-900: #3A3010;
+
+  --color-purple-500: #8C9BD0;
+  --color-purple-900: #1E2236;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background-color: var(--color-slate-900);
+  color: var(--color-slate-100);
   font-family: system-ui, -apple-system, sans-serif;
 }
