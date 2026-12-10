@@ -93,7 +93,7 @@ export class NhlPlayoffPathStack extends cdk.Stack {
 
     // ── Lambda: Fetch NHL Standings ────────────────────────────────────────
     const fetchFn = new lambda.Function(this, 'FetchStandingsFunction', {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       handler: 'index.handler',
       code: lambda.Code.fromAsset(
         path.join(__dirname, '..', 'lambdas', 'fetch-standings')
